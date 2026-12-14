@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Face Weighted Normals · 3D Arts & Animation Glossary</title>
+  <meta name="description" content="Face Weighted Normals – 3D Arts & Animation glossary term." />
+
+  <link rel="icon" href="https://awelchmatc.github.io/html-embeds/MADLogo.png" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+<style>
+.workflow-guide { line-height: 1.65; }
+.workflow-guide h2 { margin: 0 0 0.75em; }
+.workflow-guide h3 { margin: 1.6em 0 0.5em; }
+.workflow-guide h4 { margin: 1.3em 0 0.5em; }
+.workflow-guide ol, .workflow-guide ul { padding-left: 1.7em; margin: 0.6em 0 1.2em; }
+.workflow-guide li { margin: 0.35em 0; }
+.workflow-guide a { overflow-wrap: anywhere; }
+</style>
+</head>
+
+<body>
+<div class="term-wrap">
+
+  <!-- ===== Header ===== -->
+  <div class="term-header">
+    <a href="https://awelchmatc.github.io/html-embeds/glossary/?term=FaceWeightedNormals">← Back to glossary</a> <span class="category-pill">Face Weighted Normals</span>
+  </div>
+
+  <h1 class="term-title">Face Weighted Normals</h1>
+  <div class="term-meta">Tags: Modeling, Topology,   Mid-Poly</div>
+
+    <!-- ===== Banner ===== -->
+  <div class="term-content">
+    <div>IMAGE</div>
+</div>
+
+  <!-- ===== Definition ===== -->
+  <div class="term-content">
+   <h2>Face Weighted Normals — Definition</h2>
+<p>Face Weighted Normal are a common modeling technique in video game environment art that combines beveled edges with vertex normal manipulation to make mid-poly models appear smooth and clean, similar to high-poly SubD models. By controlling how light interacts with a mesh, artists can achieve high-quality shading without creating a separate high-poly model or baking normal maps. This approach speeds up asset creation and works especially well with trim sheets and tiling textures, making it a widely used workflow for efficient, high-quality game environments.</p>
+
+</div>
+
+  <!-- ===== YouTube Playlist ===== -->
+  
+<!-- ===== Examples Gallery ===== -->
+   <div class="callout">
+     <section class="workflow-guide" aria-labelledby="workflow-heading">
+  <h2 id="workflow-heading">Face Weighted Normals: Basic Workflow</h2>
+  <p>Face Weighted Normals are commonly used in video game environment art to make <strong>mid-poly meshes appear smooth and clean, similar to high-poly SubD models</strong>, without requiring a separate high-poly model or baked normal maps.</p>
+  <p>The basic workflow combines <strong>beveled edges, smooth shading, and weighted vertex normals</strong> to produce high-quality hard-surface assets that work especially well with trim sheets and tiling textures.</p>
+  <h3>Option 1: Blender → Unreal Engine</h3>
+  <p>Blender has a dedicated <strong>Weighted Normal Modifier</strong>, making this process straightforward.</p>
+  <ol>
+    <li>Model your mid-poly mesh.</li>
+    <li>Add small bevels to edges that should catch highlights, typically using a <strong>Bevel Modifier</strong>.</li>
+    <li>Enable smooth shading and configure sharp edges where necessary.</li>
+    <li>Add a <strong>Weighted Normal Modifier</strong> after the Bevel Modifier.</li>
+    <li>Use <strong>Face Area</strong> or <strong>Face Area and Angle</strong> weighting, and enable <strong>Keep Sharp</strong> where appropriate.</li>
+    <li>Export as FBX with the modified geometry and custom normals.</li>
+    <li>In Unreal, choose <strong>Import Normals</strong> to preserve Blender's weighted normals.</li>
+  </ol>
+  <p>The Weighted Normal Modifier gives larger faces more influence over the final shading, helping broad surfaces remain visually flat while bevels produce smooth highlights. <a href="https://docs.blender.org/manual/en/5.0/modeling/modifiers/normals/weighted_normal.html">Blender documentation</a></p>
+  <h3>Option 2: Maya → Unreal Engine</h3>
+  <p>Maya's default <strong>Soften Edge</strong> operation already uses weighted averaging when calculating vertex normals. However, its results can produce undesirable shading artifacts on certain beveled meshes.</p>
+  <p>For more predictable results, use one of these approaches:</p>
+  <h4>Method A: Let Unreal generate the weighted normals (recommended for simplicity)</h4>
+  <ol>
+    <li>Model your mid-poly mesh in Maya.</li>
+    <li>Bevel edges that should catch highlights.</li>
+    <li>Apply appropriate soft/hard edges.</li>
+    <li>Export the mesh as FBX.</li>
+    <li>Import the mesh into Unreal, selecting <strong>Compute Normals</strong> rather than importing the FBX normals.</li>
+    <li>Enable <strong>Compute Weighted Normals</strong> in the mesh's Build Settings.</li>
+    <li>Apply the changes and inspect the shading.</li>
+  </ol>
+  <p>Unreal discards the exported normals and calculates new weighted normals using its own algorithm. This can produce cleaner results without manually editing normals in Maya. <a href="https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?lang=en-US">Unreal import reference</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/1.3---import-normals?application_version=4.27">Import normals documentation</a></p>
+  <h4>Method B: Generate weighted normals directly in Maya</h4>
+  <p>Two useful resources demonstrate alternative workflows:</p>
+  <ul>
+    <li><a href="https://www.artstation.com/artwork/PoezJB"><strong>Face Weighted Normals in Maya: Tutorial &amp; Script by Ben Moseley</strong></a><br>Provides MEL scripts that automate beveling, setting normals to faces, and softening edges.</li>
+    <li><a href="https://www.youtube.com/watch?v=CYQTnhiQOW4"><strong>Maya: Face Weighted Vertex Normals, Super Fast Technique by Tim Ash</strong></a><br>Demonstrates a quick technique for generating face weighted normals directly in Maya.</li>
+  </ul>
+  <p>After generating the normals, export as FBX and select <strong>Import Normals</strong> in Unreal to preserve the custom shading. <a href="https://www.artstation.com/artwork/PoezJB">ArtStation tutorial</a>, <a href="https://www.youtube.com/watch?v=CYQTnhiQOW4">YouTube tutorial</a></p>
+  <h3>Important Notes</h3>
+  <ul>
+    <li><strong>Bevels are essential.</strong> Weighted normals improve shading but do not create rounded geometry or change the silhouette.</li>
+    <li><strong>Avoid relying exclusively on Maya's default Soften Edge.</strong> Although Maya uses area- and angle-weighted averaging, its results may require additional cleanup. <a href="https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-Maya-computes-face-normals.html">Autodesk documentation</a></li>
+    <li><strong>Do not recompute normals in Unreal</strong> if you want to preserve custom normals generated in Blender or Maya.</li>
+    <li><strong>Inspect the final asset in Unreal.</strong> Look for shading gradients, pinching, and artifacts around bevel intersections.</li>
+  </ul>
+  <p><strong>Key takeaway:</strong> Face Weighted Normals allow environment artists to create convincing, high-quality hard-surface assets using mid-poly geometry, bevels, trim sheets, and tiling textures, often eliminating the need for traditional high-poly modeling and normal-map baking.</p>
+</section>
+     <h2>Examples</h2>
+<strong><img src="file:///C|/Users/awelch7/AppData/Local/Microsoft/Windows/INetCache/IE/RL06UEBT/900px-Bevels_normals[1].jpg" width="900" height="545" alt=""/><img src="file:///C|/Users/awelch7/AppData/Local/Microsoft/Windows/INetCache/IE/24BWLMIG/sddefault[1].jpg" width="640" height="480" alt=""/></strong><img src="file:///C|/Users/awelch7/AppData/Local/Microsoft/Windows/INetCache/IE/GA0VPXG2/nromals[1].jpg" width="1330" height="716" alt=""/> </div>    
+  <!-- ===== Footer ===== -->
+  <div class="term-content">
+    <a href="#">← Back to Top</a>
+  </div>
+
+</div>
+</body>
+</html>
